@@ -1,0 +1,108 @@
+<svg id="still" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 58" preserveAspectRatio="xMidYMid slice" xmlns:c2pa="http://c2pa.org/manifest">
+<title>Pixel-art cyclist riding at night towards a climb</title>
+<!-- 1 unit = 1 cell. No JS: hovering switches to the high beam and pedals faster.
+     Link to it as "Night ride.svg#still" to get a picture that does not move. -->
+<style>
+  /* make it yours: bike frame, jersey, helmet and socks */
+  :root { --frame: #fe8019; --frame-dark: #d65d0e; --frame-light: #fabd2f; --jersey: #83a598; --jersey-dark: #458588; --helmet: #fabd2f }
+  :root { --t: 1s; background: #000; fill: none; shape-rendering: crispEdges }
+  :root:hover { --t: .4s }
+  .legs  { animation: legs var(--t) steps(8) infinite }
+  .wheel { animation: wheel calc(var(--t) / 2) steps(4) infinite }
+  .cells { animation: cells calc(var(--t) * .75) steps(6) infinite }
+  .dot   { animation: dot 12s steps(96) infinite; offset: url(#road) 0deg }
+  .wind  { animation: wind .6s steps(12) infinite paused }
+  .high, .wind { opacity: 0 }
+  .trail { transform: scaleX(.45); transform-origin: 147px 0 }
+  .glow  { opacity: .7 }
+  .high, .wind, .glow, .trail { transition: opacity .3s, transform .3s }
+  :root:hover :is(.high, .wind, .glow) { opacity: 1; animation-play-state: running }
+  :root:hover .trail { transform: none }
+  @keyframes legs  { to { transform: translateX(-136px) } }
+  @keyframes wheel { to { transform: translateX(-100px) } }
+  @keyframes cells { to { transform: translateX(-6px) } }
+  @keyframes dot   { to { offset-distance: 50.4% } }
+  @keyframes wind  { from { transform: translateX(48px) } to { transform: translateX(-48px) } }
+  :root:target * { animation: none }
+  :root:target .dot { display: none }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important } .dot { display: none } }
+</style>
+<defs>
+  <radialGradient id="air"><stop stop-color="#1c1b19"/><stop offset="1" stop-color="#1c1b19" stop-opacity="0"/></radialGradient>
+  <radialGradient id="red"><stop stop-color="#cc241d" stop-opacity=".6"/><stop offset="1" stop-color="#cc241d" stop-opacity="0"/></radialGradient>
+  <radialGradient id="sun"><stop stop-color="#d79921" stop-opacity=".45"/><stop offset="1" stop-color="#d79921" stop-opacity="0"/></radialGradient>
+  <radialGradient id="lamp" gradientUnits="userSpaceOnUse" cx="172" cy="28" r="100"><stop stop-color="#fff3d0" stop-opacity=".9"/><stop offset=".25" stop-color="#fabd2f" stop-opacity=".4"/><stop offset="1" stop-color="#fabd2f" stop-opacity="0"/></radialGradient>
+  <linearGradient id="tail" gradientUnits="userSpaceOnUse" x1="147" x2="57" y1="0" y2="0"><stop stop-color="#fb4934"/><stop offset="1" stop-color="#fb4934" stop-opacity="0"/></linearGradient>
+  <linearGradient id="fade" gradientUnits="userSpaceOnUse" x2="0" y1="14" y2="58"><stop stop-opacity="0"/><stop offset="1"/></linearGradient>
+  <!-- the road is an elevation profile, coloured by steepness like a climb on a bike computer -->
+  <linearGradient id="grade" gradientUnits="userSpaceOnUse" x1="0" x2="320" y1="0" y2="0"><stop offset=".04" stop-color="#83a598"/><stop offset=".1" stop-color="#b8bb26"/><stop offset=".15" stop-color="#fabd2f"/><stop offset=".2" stop-color="#83a598"/><stop offset=".32" stop-color="#8ec07c"/><stop offset=".58" stop-color="#b8bb26"/><stop offset=".64" stop-color="#fabd2f"/><stop offset=".68" stop-color="#fe8019"/><stop offset=".73" stop-color="#fb4934"/><stop offset=".765" stop-color="#fb4934"/><stop offset=".8" stop-color="#83a598"/></linearGradient>
+  <path id="road" d="M-9 52h9h19v-1h8v-1h3v-1h3v-1h2v-1h3v-1h3v-1h1v-1h1v-1h1v-1h5v-1h2v-1h1v-1h1v-1h7v1h2v1h1v1h1v1h2v1h1v1h4v1h1v1h1v1h3v1h2v1h7v1h7v1h2v1h92v-1h1v-1h7v-1h5v-1h1v-1h1v-1h5v-1h1v-1h1v-1h1v-1h4v-1h1v-1h1v-1h1v-1h1v-1h1v-1h1v-1h1v-1h1v-1h1v-1h1v-1h2v-1h2v-1h1v-1h1v-1h1v-1h1v-1h1v-1h1v-1h1v-1h1v-1h1v-1h1v-1h1v-1h8v1h2v1h2v1h3v1h2v1h1v1h1v1h2v1h1v1h1v1h3v1h1v1h1v1h1v1h1v1h1v1h1v1h3v1h21v1h1v1h1v1h1v1h1v1h9v1h2v1h10v1h1h9v41H-9z"/>
+  <path id="all" d="M0 .5h320v1h-320v1h320v1h-320v1h320v1h-320v1h320v1h-320v1h320v1h-320v1h320v1h-320v1h320v1h-320v1h320v1h-320v1h320v1h-320v1h320v1h-320v1h320v1h-320v1h320v1h-320v1h320v1h-320v1h320v1h-320v1h320v1h-320v1h320v1h-320v1h320v1h-320v1h320v1h-320v1h320v1h-320v1h320v1h-320v1h320v1h-320v1h320v1h-320v1h320v1h-320v1h320v1h-320v1h320v1h-320v1h320v1h-320v1h320v1h-320v1h320v1h-320v1h320v1h-320v1" stroke="#000" stroke-opacity=".3"/>
+</defs>
+
+<!-- night air, and the glow of the two lights -->
+<ellipse cx="160" cy="34" rx="150" ry="46" fill="url(#air)"/>
+<g class="glow"><ellipse cx="112" cy="40" rx="70" ry="34" fill="url(#red)"/><ellipse cx="214" cy="40" rx="78" ry="38" fill="url(#sun)"/></g>
+
+<!-- low beam, high beam, then the hills in front of them -->
+<path d="M172 28h3v1h3v1h2v1h3v1h3v1h2v1h3v1h3v1h3v1h3v1h2v1h3v1h3v1h2v1h3v1h3v1h3v1h3v1h2v1h3v1h3v1h2v1h3v1h3v1H181v-1h-1v-2h-1v-3h-1v-2h-1v-2h-1v-3h-1v-2h-1v-3h-1v-2h-1v-2z" fill="url(#lamp)"/>
+<path class="high" d="M172 28h6v-1h6v-1h6v-1h6v-1h5v-1h6v-1h6v-1h6v-1h6v-1h6v-1h6v-1h6v-1h5v-1h6v-1h6v-1h6v-1h6v-1V52H177v-2h-1v-4h-1v-4h-1v-5h-1v-4h-1v-3z" fill="url(#lamp)"/>
+<g transform="translate(0 .5)"><use href="#road" fill="#000"/><use href="#road" fill="url(#grade)" opacity=".22"/><use href="#road" fill="url(#fade)"/>
+  <g stroke="url(#grade)"><use href="#road" stroke-width="7" opacity=".14"/><use href="#road" stroke-width="3" opacity=".28"/></g></g>
+
+<!-- texture: two layers of slightly darker cells -->
+<use href="#all" stroke-dasharray="2 3 1 5 1 2 4 1 3 2 1 6 2 4"/>
+<use href="#all" stroke-dasharray="1 4 3 2 1 7 2 1 1 5 3 3 1 9 2 2 1 5"/>
+
+<!-- road, moving gaps under the bike, and a light that rides the whole profile -->
+<g transform="translate(0 .5)"><use href="#road" stroke="url(#grade)"/><path class="cells" stroke="#000" stroke-opacity=".55" stroke-dasharray="1 5" d="M99 52h88"/>
+  <g class="dot"><path stroke="#fffbea" d="M0 0h3"/></g></g>
+<path class="trail" stroke="url(#tail)" d="M147 31.5h-88m20 1h68"/>
+<path class="wind" stroke="#8ec07c" d="M123 15.5h7m38 6h9m-70 5h5m44 9h8m14-13h6"/>
+<path stroke="#a89984" transform="translate(0 .5)" d="M213 3h1m-184 1h1m254 0h1m-205 1h1m24 0h1m135 0h1m-52 1h1m29 0h1m72 0h1m-243 2h1m141 3h1m63 1h1m-44 1h1m20 0h1m73 0h1m-287 2h1m11 0h1m-27 1h1m176 2h1m98 0h1m-88 1h1m113 0h1m-268 3h1m-18 2h1m262 0h1m-211 1h1m44 0h1m179 0h1m-22 1h1m-265 1h1"/>
+<path stroke="#d5c4a1" transform="translate(88 7.5)" d="M5 0h2m-1 1h3m-3 1h4m-3 1h3m-3 1h4m-5 1h5m-5 1h5m-6 1h5m-6 1h6m-8 1h7m-5 1h3"/>
+
+<!-- grid lines -->
+<path stroke="#000" stroke-width="58" stroke-dasharray=".15 .85" d="M0 29H320"/><path stroke="#000" stroke-width="320" stroke-dasharray=".15 .85" d="M160 0V58"/>
+
+<!-- summit flag -->
+<g transform="translate(241 12.5)">
+  <path stroke="#a89984" d="M0 0h1m-1 1h1m-1 1h1m-1 1h1m-1 1h1m-1 1h1m-1 1h1"/>
+  <path stroke="#fbf1c7" d="M1 0h1m1 0h2m-4 1h3m-2 1h1m1 0h1m-4 1h4"/>
+  <path stroke="#fb4934" d="M2 0h1m1 1h1m-4 1h1m1 0h1"/>
+</g>
+
+<!-- bike and rider, origin = rear hub. The legs are 8 frames side by side, sliding past a window -->
+<g transform="translate(145 43.5)">
+  <svg x="2" y="-20" width="17" height="30"><g class="legs" style="--k:#504945;--s:#b0744a;--b:#32302f;--o:#d79921;--e:#7c6f64"><use href="#legs" x="-68"/><use href="#legs" x="68"/></g></svg>
+  <svg x="-7" y="-7.5" width="40" height="15"><path class="wheel" stroke="#504945" d="M7 1.5h1m25 0h1m21 0h1m3 0h1m21 0h1m25 0h1m-101 1h1m21 0h1m3 0h1m21 0h1m3 0h1m21 0h1m3 0h1m21 0h1m-105 1h1m3 0h1m3 0h1m18 0h1m2 0h1m22 0h1m1 0h1m22 0h1m2 0h1m18 0h1m3 0h1m3 0h1m-108 1h1m2 0h1m2 0h1m19 0h1m2 0h1m3 0h1m18 0h1m1 0h1m18 0h1m3 0h1m2 0h1m19 0h1m2 0h1m2 0h1m-106 1h1m1 0h1m1 0h1m21 0h2m2 0h2m14 0h2m3 0h1m1 0h1m3 0h2m14 0h2m2 0h2m21 0h1m1 0h1m1 0h1m-104 1h3m17 0h4m1 0h4m18 0h3m1 0h1m1 0h3m18 0h4m1 0h4m17 0h3m-108 1h13m16 0h6m20 0h3m20 0h6m16 0h13m-108 1h3m21 0h4m2 0h3m14 0h3m1 0h1m1 0h3m14 0h3m2 0h4m21 0h3m-104 1h1m1 0h1m1 0h1m18 0h2m2 0h2m17 0h2m3 0h1m1 0h1m3 0h2m17 0h2m2 0h2m18 0h1m1 0h1m1 0h1m-106 1h1m2 0h1m2 0h1m16 0h1m4 0h1m1 0h1m21 0h1m1 0h1m21 0h1m1 0h1m4 0h1m16 0h1m2 0h1m2 0h1m-108 1h1m3 0h1m3 0h1m19 0h1m2 0h1m21 0h1m1 0h1m21 0h1m2 0h1m19 0h1m3 0h1m3 0h1m-105 1h1m23 0h1m3 0h1m19 0h1m3 0h1m19 0h1m3 0h1m23 0h1m-101 1h1m23 0h1m23 0h1m3 0h1m23 0h1m23 0h1"/></svg>
+  <g id="rim">
+    <path stroke="#665c54" d="M-3 -8h7m-8 1h2m5 0h2m-11 1h2m9 0h2m-13 1h1m11 0h1m-14 1h1m13 0h1m-16 1h2m13 0h2m-17 1h1m15 0h1m-17 1h1m15 0h1m-17 1h1m15 0h1m-17 1h1m15 0h1m-17 1h1m15 0h1m-17 1h2m13 0h2m-16 1h1m13 0h1m-14 1h1m11 0h1m-13 1h2m9 0h2m-11 1h2m5 0h2m-8 1h7"/>
+    <path stroke="#ebdbb2" d="M-2 -7h5m-7 1h2m5 0h2m-10 1h1m9 0h1m-12 1h1m11 0h1m-13 1h1m11 0h1m-14 1h1m13 0h1m-15 1h1m13 0h1m-15 1h1m13 0h1m-15 1h1m13 0h1m-15 1h1m13 0h1m-14 1h1m11 0h1m-13 1h1m11 0h1m-12 1h1m9 0h1m-10 1h2m5 0h2m-7 1h5"/>
+  </g><use href="#rim" x="25"/>
+  <path stroke="var(--frame-dark)" d="M5 -9h1m-1 1h1m14 0h1m-17 1h1m15 0h2m-18 1h1m16 0h2m-20 1h1m18 0h1m-21 1h1m19 0h2m-22 1h1m20 0h1m-23 1h1m21 0h2m-1 1h2m-25 1h2m0 1h5"/>
+  <path stroke="#a89984" d="M24 -15h1m-21 1h1m19 0h1m-21 1h1m14 0h6m-20 1h1m13 0h1m5 0h1m-21 1h1m19 0h1m-3 1h2m-25 10h1m24 0h1"/>
+  <path stroke="var(--frame)" d="M13 -11h1m5 0h1m-14 1h3m5 0h7m-15 1h7m6 0h2m-15 1h2m11 0h1m1 0h1m-15 1h1m10 0h2m-13 1h2m8 0h3m-13 1h2m7 0h3m-11 1h1m6 0h3m-10 1h2m4 0h3m-9 1h2m3 0h3m-4 1h3m-3 1h2m-5 1h3m-3 1h1m1 0h1m-2 1h1"/>
+  <path stroke="#928374" d="M1 -16h2m-2 1h7m1 15h3m-4 1h1m3 0h1m-5 1h1m1 0h1m1 0h1m-5 1h1m3 0h1m-4 1h3"/>
+  <path stroke="#7c6f64" d="M1 -1h9"/>
+  <path stroke="var(--frame-light)" d="M14 -11h5m-10 1h5"/>
+  <path stroke="#8ec07c" d="M11 -7h1m-2 1h2m-2 1h2m-2 1h2"/>
+  <path stroke="#fb4934" d="M2 -13h2m-2 1h2"/>
+  <path stroke="#fff3d0" d="M25 -15h2m-2 1h2"/>
+  <svg x="2" y="-20" width="17" height="30"><g class="legs" style="--k:#a89984;--s:#d79969;--b:#504945;--o:var(--helmet);--e:#ebdbb2"><g id="legs">
+      <path stroke="var(--k)" d="M110 18h1m-21 1h1m19 0h1m19 0h1m-40 1h1m18 0h1m18 0h1m-38 1h1m17 0h1m17 0h1m-121 1h5m29 0h1m16 0h1m12 0h5m16 0h1m16 0h1m16 0h1m-86 1h1m15 0h1m-31 2h1m27 0h1m-15 1h1"/>
+      <path stroke="var(--s)" d="M116 6h1m17 0h1m-18 1h1m16 0h1m-121 1h1m101 0h2m15 0h2m-121 1h1m97 0h2m1 0h2m13 0h4m-123 1h4m83 0h1m12 0h5m14 0h3m-122 1h3m79 0h2m2 0h2m11 0h5m14 0h4m-122 1h3m14 0h1m50 0h1m12 0h6m13 0h2m16 0h3m-121 1h3m12 0h3m14 0h1m16 0h1m14 0h4m12 0h5m15 0h1m-102 1h3m13 0h3m11 0h4m13 0h4m13 0h4m13 0h3m-84 1h3m13 0h3m11 0h3m13 0h4m13 0h4m-51 1h2m12 0h3m13 0h3m13 0h4m-51 1h3m12 0h3m12 0h4m14 0h1m-49 1h3m12 0h3m12 0h3m-18 1h2m14 0h1"/>
+      <path stroke="var(--o)" d="M109 12h2m-2 1h2m17 0h3m-42 1h2m17 0h3m17 0h3m-43 1h4m15 0h3m18 0h2m-120 1h2m75 0h4m36 0h2m-119 1h2m59 0h2m-63 1h2m58 0h3m-64 1h2m14 0h3m26 0h2m13 0h3m-47 1h3m11 0h3m12 0h3m-32 1h2m12 0h3m11 0h3m-31 1h2m12 0h2m12 0h2m-16 1h2"/>
+      <path stroke="var(--b)" d="M3 1h3m14 0h3m14 0h3m14 0h3m14 0h3m14 0h3m14 0h3m14 0h4m-124 1h6m11 0h5m12 0h5m12 0h5m12 0h5m12 0h5m12 0h6m11 0h7m-126 1h7m10 0h6m11 0h5m12 0h5m12 0h5m12 0h6m11 0h8m9 0h9m-128 1h8m9 0h6m11 0h6m11 0h6m11 0h6m11 0h7m10 0h9m8 0h11m-129 1h8m9 0h6m10 0h6m11 0h6m12 0h5m12 0h7m10 0h10m7 0h12m-130 1h9m8 0h5m11 0h5m12 0h5m12 0h6m12 0h7m11 0h9m8 0h10m-128 1h8m7 0h6m10 0h5m12 0h6m12 0h5m13 0h7m12 0h8m10 0h7m-126 1h6m8 0h6m10 0h5m12 0h5m13 0h5m13 0h7m14 0h4m15 0h2m-123 1h4m9 0h5m10 0h5m12 0h5m13 0h5m14 0h6m16 0h1m-91 1h5m10 0h4m13 0h4m14 0h5m15 0h4m-73 1h4m10 0h5m12 0h5m14 0h4m16 0h2m-71 1h2m12 0h4m13 0h4m14 0h4m-39 1h3m14 0h3"/>
+      <path stroke="var(--e)" d="M107 16h4m-24 1h4m16 0h6m14 0h4m-44 1h6m34 0h6m-124 2h4m56 0h4m-64 1h6m54 0h6m-50 2h4m24 0h4m-32 1h6m8 0h4m10 0h6m-20 1h6"/>
+    </g></g></svg>
+  <path stroke="var(--jersey)" d="M10 -29h5m-6 1h5m2 0h1m-9 1h5m-5 1h6m-5 1h5m-9 1h2m3 0h5m-10 1h3m3 0h3m-9 1h4m3 0h2m-10 1h6m-6 1h8m-9 1h8m-8 1h8m-7 1h6m-6 1h5m-5 1h5"/>
+  <path stroke="#ebdbb2" d="M7 -26h1m-2 1h3m-2 1h3m-2 1h3m-2 1h3m-2 1h3"/>
+  <path stroke="var(--jersey-dark)" d="M14 -28h2m-3 1h4m-3 1h3m-3 1h4m-3 1h3m-3 1h3m-2 1h1m1 0h1m-3 1h1m-8 5h1"/>
+  <path stroke="#b0744a" d="M15 -33h1m-2 1h2m-1 1h1m-1 1h1m-1 1h2"/>
+  <path stroke="#d79969" d="M16 -34h4m-4 1h2m1 0h2m-5 1h6m-6 1h2m-2 1h4m-3 1h2m-2 7h1m-1 1h2m-2 1h3m-2 1h3m-2 1h3m-2 1h3m-1 1h2m-1 1h1"/>
+  <path stroke="var(--helmet)" d="M15 -38h5m-7 1h2m1 0h2m1 0h2m-9 1h3m1 0h2m1 0h3m-10 1h10"/>
+  <path stroke="#d79921" d="M15 -37h1m2 0h1m-4 1h1m2 0h1"/>
+  <path stroke="#1d2021" d="M14 -34h2m-2 1h1m3 0h1m-1 2h3"/>
+</g>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTowMDEyOTIyYi0zNmViLTQwOGEtYWU0MC1iZDQ2ZTk1MGYyNGYAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaNMCGZZsTDAgX4yGXBeZcPoAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDpkYjlhYmZkOC0xZjA1LTRlNzctYWVkNS1lMzk1NjE4YTczZDBscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoxAo83X7BCNAAlVQjLW8aIwAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggOkHk+El+WQSd5mFOw6nAhNu8AIirR20d4O/BMPhc+oKkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaNMOFxDyN42W5DDMujr2H68AAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIK3U0vZIAxK0CzmL9q9WY/myzVUChCJU7eqS8FVFmRo3ZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GTCcZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjAwMTI5MjJiLTM2ZWItNDA4YS1hZTQwLWJkNDZlOTUwZjI0Zi9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjQzODc2YmZmLTRhZTMtNDc2Ni1iNTM5LTc0Mjk0Zjk0YWY2ZHJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCA6QeT4SX5ZBJ3mYU7DqcCE27wAiKtHbR3g78Ew+Fz6gqJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFgg/N2KDK7RtDdNi2uT8ONWSFOyWUMwJ/7ogVnIy9Ca4qGiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggd4Xre2JmU4uJXroZ1oP3ZJuBgBRZW11+K8Rn6OumOsx0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQJBxce2Z1fLUNuQxUhoT74iDLiUMCFVbwcXhCVIihBA9Hu74bqGapSpQQlEWCpZgsejWgmhqnuj9YjJkbtzHS3k=</c2pa:manifest></metadata></svg>
