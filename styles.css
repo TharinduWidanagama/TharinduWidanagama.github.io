@@ -3,7 +3,11 @@
    No JavaScript. Everything's plain HTML + CSS
    ========================================================= */
 
-@import url('https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;500;600;700&family=Lato:wght@300;400;700;900&family=Meow+Script&display=swap');
+@font-face { font-family: 'Fira Sans'; font-weight: 500; font-display: swap; src: url(fonts/fira-sans-v18-latin-500.woff2); }
+@font-face { font-family: 'Fira Sans'; font-weight: 600; font-display: swap; src: url(fonts/fira-sans-v18-latin-600.woff2); }
+@font-face { font-family: 'Fira Sans'; font-weight: 700; font-display: swap; src: url(fonts/fira-sans-v18-latin-700.woff2); }
+@font-face { font-family: 'Lato'; font-weight: 400; font-display: swap; src: url(fonts/lato-v25-latin-regular.woff2); }
+@font-face { font-family: 'Lato'; font-weight: 700; font-display: swap; src: url(fonts/lato-v25-latin-700.woff2); }
 
 /* ---------- Reset ---------- */
 *, *::before, *::after { box-sizing: border-box; }
@@ -51,7 +55,7 @@ button, input, label { font: inherit; }
 }
 
 /* ----------dark (black + gruvbox) ---------- */
-body:has(#theme-toggle:checked) {
+body:not(:has(#theme-toggle:checked)), .ride {
   --bg: #000000;
   --bg-soft: #141414;
   --surface: #1d2021;
@@ -110,8 +114,8 @@ section:last-of-type { border-bottom: none; }
   clip: rect(0,0,0,0); white-space: nowrap; border: 0;
 }
 
-/* Focus visibility, kept even though we love rounded corners */
-a:focus-visible, label:focus-within, summary:focus-visible, button:focus-visible {
+/* Keyboard focus */
+a:focus-visible, summary:focus-visible, input:focus-visible + label, input:focus-visible ~ .tab-list, input:focus-visible ~ .filter-tabs {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
   border-radius: var(--radius-sm);
@@ -161,7 +165,7 @@ a:focus-visible, label:focus-within, summary:focus-visible, button:focus-visible
   color: var(--accent-ink); background: var(--fg);
   padding: 7px 14px; border-radius: var(--radius-lg);
 }
-body:has(#theme-toggle:checked) .nav-links a.nav-cta { color: var(--bg); }
+body:not(:has(#theme-toggle:checked)) .nav-links a.nav-cta { color: var(--bg); }
 
 .nav-burger { display: none; cursor: pointer; padding: 6px; }
 .nav-burger span, .nav-burger span::before, .nav-burger span::after {
@@ -171,7 +175,7 @@ body:has(#theme-toggle:checked) .nav-links a.nav-cta { color: var(--bg); }
 .nav-burger span::before { position: absolute; top: -6px; }
 .nav-burger span::after  { position: absolute; top: 6px; }
 
-/* Tiny theme switch */
+/* theme switch: unticked = dark */
 .theme-switch { display: inline-flex; align-items: center; cursor: pointer; }
 .theme-switch-track {
   width: 32px; height: 17px; border-radius: 999px;
@@ -184,8 +188,8 @@ body:has(#theme-toggle:checked) .nav-links a.nav-cta { color: var(--bg); }
   display: flex; align-items: center; justify-content: center;
   font-size: 8px; line-height: 1;
 }
-#theme-toggle:checked + .theme-switch .theme-switch-track { background: var(--accent); }
-#theme-toggle:checked + .theme-switch .theme-switch-thumb { transform: translateX(15px); }
+#theme-toggle:not(:checked) + .theme-switch .theme-switch-track { background: var(--accent); }
+#theme-toggle:not(:checked) + .theme-switch .theme-switch-thumb { transform: translateX(15px); }
 
 /* ---------- Hero ---------- */
 .hero {
@@ -288,17 +292,8 @@ body:has(#theme-toggle:checked) .nav-links a.nav-cta { color: var(--bg); }
 .about-copy p + p { margin-top: 14px; }
 
 /* Images: greyscale by default site-wide, colour on hover/focus */
-main img:not(.no-grayscale) {
-  filter: grayscale(1) contrast(1.02);
-  transition: filter .6s ease;
-  border-radius: var(--radius-lg);
-}
-main img:not(.no-grayscale):hover,
-main img:not(.no-grayscale):focus-visible,
-.about-photo-wrap:hover img,
-.about-photo-wrap:focus-within img {
-  filter: grayscale(0) contrast(1);
-}
+main img { filter: grayscale(1); transition: filter .6s; border-radius: var(--radius-lg); }
+main img:hover { filter: none; }
 
 /* ---------- Tabs widget ---------- */
 .tabs { margin-top: 30px; }
@@ -330,7 +325,7 @@ main img:not(.no-grayscale):focus-visible,
 
 .pull-quote { text-align: center; padding: 12px 0; } 
 .pull-quote p {
-    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-family: Georgia, serif;
     font-weight: 500;
     font-style: italic;
     font-size: clamp(1.8rem, 1.5rem + 1.8vw, 2.6rem);
@@ -379,7 +374,7 @@ main img:not(.no-grayscale):focus-visible,
 .section-foot-link { margin-top: 22px; }
 .section-foot-link a { color: var(--accent); font-weight: 600; }
 
-/* Blog index filter widget (radio-driven, no JS) */
+/* Blog filter */
 .filter-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin: 26px 0 6px; }
 .filter-tabs label {
   padding: 7px 14px; border: 1px solid var(--border); border-radius: var(--radius-lg);
@@ -398,7 +393,7 @@ main img:not(.no-grayscale):focus-visible,
 #filter-ld:checked ~ .post-list .post-card:not(.cat-ld), 
 #filter-misc:checked ~ .post-list .post-card:not(.cat-misc){ display: none; }
 
-/* ---------- FAQ (native <details>, no JS) ---------- */
+/* ---------- FAQ ---------- */
 .faq-list { margin-top: 26px; display: grid; gap: 10px; }
 details {
   border: 1px solid var(--border); border-radius: var(--radius-md);
@@ -486,6 +481,9 @@ code {
 .post-nav a { color: var(--accent); font-weight: 600; font-family: var(--font-display); font-size: 0.92rem; }
 
 /* ---------- Responsive ---------- */
+.ride { padding-top: 0; background: var(--bg); color: var(--fg); text-align: center; }
+.ride object { display: block; width: 100%; max-width: 2240px; height: 406px; margin: 0 auto 26px; }
+.post-thumb { width: 100%; aspect-ratio: 16 / 9; }
 @media (max-width: 780px) {
   .hero { grid-template-columns: 1fr; }
   .about { grid-template-columns: 1fr; }
@@ -503,8 +501,14 @@ code {
   .nav-burger { display: block; }
   .nav-links a { width: 100%; padding: 8px 0; }
   section { padding: 46px 0; }
+  .ride object { height: 290px; }
 }
 
 .small-text {
   font-size: 0.85rem;
+}
+
+.small-photo {
+  max-height: 500px;
+  margin: 0 auto;
 }
